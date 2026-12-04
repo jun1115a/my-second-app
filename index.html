@@ -1,11 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>SKYBOUND — 横スクロールアクション</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    ようこそ私のページへ！
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SKYBOUND ホーム"><span class="brand-mark">S</span> SKYBOUND</a>
+      <p class="top-note">小さな冒険をはじめよう</p>
+    </header>
+
+    <section class="game-card" aria-label="ゲーム画面">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">SIDE-SCROLLING ADVENTURE</p>
+          <h1>星のかけらを追いかけて</h1>
+        </div>
+        <div class="distance-box"><span>DISTANCE</span><strong id="distance">0 m</strong></div>
+      </div>
+
+      <div class="stage">
+        <canvas id="game" width="960" height="540" aria-label="横スクロールアクションゲーム"></canvas>
+        <div class="screen" id="screen">
+          <div class="screen-card">
+            <p class="eyebrow" id="screen-eyebrow">READY, PLAYER ONE?</p>
+            <h2 id="screen-title">冒険に出発しよう</h2>
+            <p id="screen-message">ジャンプで障害物をこえて、ゴールの旗を目指そう。</p>
+            <button id="start-button" type="button">ゲームスタート <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="stage-hud" aria-hidden="true">
+          <span class="hud-dot"></span>
+          <span id="hud-status">READY</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-hint">
+          <span class="keycap">←</span><span class="keycap">→</span>
+          <span>移動</span>
+          <span class="keycap jump-key">SPACE</span><span>ジャンプ</span>
+        </div>
+        <div class="touch-controls" aria-label="タッチ操作">
+          <button type="button" class="touch-button" data-control="left" aria-label="左へ移動">←</button>
+          <button type="button" class="touch-button" data-control="right" aria-label="右へ移動">→</button>
+          <button type="button" class="touch-button jump-button" data-control="jump" aria-label="ジャンプ">JUMP</button>
+        </div>
+        <p class="level-label"><span></span> WORLD 01 <b>・</b> THE GREEN HILLS</p>
+      </div>
+    </section>
+    <footer>ヒント：走りながらジャンプすると、遠くまで飛べるよ。</footer>
+  </main>
+  <script src="game.js"></script>
 </body>
 </html>
